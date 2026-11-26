@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coach IA</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-mode="coach">
+  <header id="topbar">
+    <h1>Coach IA</span></h1>
+    <div class="controls">
+      <div class="seg" id="modeSwitch">
+        <button data-mode="coach" class="active">Coach IA</button>
+        <button data-mode="game">Mini-Jeu</button>
+      </div>
+      <select id="exercise" class="coach-only">
+        <option value="squat">Squats</option>
+        <option value="pushup">Pompes</option>
+        <option value="pullup">Tractions</option>
+      </select>
+      <select id="gameMode" class="game-only">
+        <option value="full">Corps entier</option>
+        <option value="upper">Haut du corps</option>
+      </select>
+      <select id="camera"></select>
+      <label class="chk"><input type="checkbox" id="voice"> Voix</label>
+      <button id="reset">Remettre à zéro</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="stage">
+      <video id="video" playsinline muted hidden></video>
+      <canvas id="canvas" width="640" height="480"></canvas>
+      <div id="nameBox" hidden>
+        <h2>Temps écoulé !</h2>
+        <p>Score : <b id="finalScore">0</b></p>
+        <input id="playerName" maxlength="16" placeholder="Ton prénom">
+        <div>
+          <button id="saveScore">Enregistrer</button>
+          <button id="skipScore" class="ghost">Ignorer</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <div class="coach-only">
+        <div class="card big">
+          <div class="lbl" id="exLabel">Squats</div>
+          <div id="reps" class="num">0</div>
+          <div class="lbl">répétitions</div>
+        </div>
+        <div class="stats">
+          <div class="stat ok"><b id="nPerfect">0</b><span>Parfaites</span></div>
+          <div class="stat warn"><b id="nFix">0</b><span>À corriger</span></div>
+          <div class="stat bad"><b id="nInc">0</b><span>Non complètes</span></div>
+        </div>
+        <div class="card">
+          <div class="row"><span>Profondeur</span><b id="angleTxt">--°</b></div>
+          <div class="gauge"><div id="gaugeFill"></div></div>
+          <div class="row"><span>Phase</span><b id="phase">—</b></div>
+        </div>
+        <div class="card" id="feedback">Place toi face à la caméra</div>
+      </div>
+
+      <div class="game-only">
+        <div class="card big">
+          <div class="lbl">Score</div>
+          <div id="score" class="num">0</div>
+        </div>
+        <div class="stats two">
+          <div class="stat"><b id="timeLeft">40</b><span>secondes</span></div>
+          <div class="stat ok"><b id="combo">x1</b><span>multiplicateur</span></div>
+        </div>
+        <button id="playBtn" class="primary">Jouer</button>
+        <div class="card">
+          <div class="lbl">Classement du jour</div>
+          <ol id="lb"></ol>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
