@@ -5,7 +5,7 @@ Application web interactive connectée à une webcam qui analyse le corps humain
 Deux expériences sur une même interface :
 
 - **Coach IA** : comptage automatique des répétitions, analyse biomécanique et correction posturale en direct.
-- **Mini-Jeu Arcade** : un jeu contrôlé uniquement par les mouvements du corps, pensé pour animer le stand des **72h de l'ISI**.
+- **Mini-Jeu Arcade** : un jeu contrôlé uniquement par les mouvements du corps, pensé pour animer le stand des **72h de l'ESI**.
 
 ## Fonctionnalités
 
